@@ -6,6 +6,18 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		253645342DB49C5B00CA0915 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 253645332DB49C5B00CA0915 /* FirebaseAnalytics */; };
+		253645362DB49C5B00CA0915 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 253645352DB49C5B00CA0915 /* FirebaseAuth */; };
+		253645382DB49C5B00CA0915 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 253645372DB49C5B00CA0915 /* FirebaseCore */; };
+		2536453A2DB49C5B00CA0915 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 253645392DB49C5B00CA0915 /* FirebaseCrashlytics */; };
+		2536453C2DB49C5B00CA0915 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 2536453B2DB49C5B00CA0915 /* FirebaseFirestore */; };
+		2536453E2DB49C5B00CA0915 /* FirebaseInAppMessaging-Beta in Frameworks */ = {isa = PBXBuildFile; productRef = 2536453D2DB49C5B00CA0915 /* FirebaseInAppMessaging-Beta */; };
+		253645402DB49C5B00CA0915 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 2536453F2DB49C5B00CA0915 /* FirebaseMessaging */; };
+		253645422DB49C5B00CA0915 /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = 253645412DB49C5B00CA0915 /* FirebaseRemoteConfig */; };
+		253645442DB49C5B00CA0915 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 253645432DB49C5B00CA0915 /* FirebaseStorage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		253644122DB4955100CA0915 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -29,9 +41,22 @@
 		2536441B2DB4955100CA0915 /* ilm-quranLearningAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "ilm-quranLearningAppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		2536442F2DB4972F00CA0915 /* Exceptions for "ilm-quranLearningApp" folder in "ilm-quranLearningApp" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 253644002DB4954F00CA0915 /* ilm-quranLearningApp */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		253644032DB4954F00CA0915 /* ilm-quranLearningApp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				2536442F2DB4972F00CA0915 /* Exceptions for "ilm-quranLearningApp" folder in "ilm-quranLearningApp" target */,
+			);
 			path = "ilm-quranLearningApp";
 			sourceTree = "<group>";
 		};
@@ -52,6 +77,15 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				253645342DB49C5B00CA0915 /* FirebaseAnalytics in Frameworks */,
+				2536453A2DB49C5B00CA0915 /* FirebaseCrashlytics in Frameworks */,
+				253645442DB49C5B00CA0915 /* FirebaseStorage in Frameworks */,
+				253645402DB49C5B00CA0915 /* FirebaseMessaging in Frameworks */,
+				253645382DB49C5B00CA0915 /* FirebaseCore in Frameworks */,
+				2536453C2DB49C5B00CA0915 /* FirebaseFirestore in Frameworks */,
+				253645362DB49C5B00CA0915 /* FirebaseAuth in Frameworks */,
+				2536453E2DB49C5B00CA0915 /* FirebaseInAppMessaging-Beta in Frameworks */,
+				253645422DB49C5B00CA0915 /* FirebaseRemoteConfig in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +146,15 @@
 			);
 			name = "ilm-quranLearningApp";
 			packageProductDependencies = (
+				253645332DB49C5B00CA0915 /* FirebaseAnalytics */,
+				253645352DB49C5B00CA0915 /* FirebaseAuth */,
+				253645372DB49C5B00CA0915 /* FirebaseCore */,
+				253645392DB49C5B00CA0915 /* FirebaseCrashlytics */,
+				2536453B2DB49C5B00CA0915 /* FirebaseFirestore */,
+				2536453D2DB49C5B00CA0915 /* FirebaseInAppMessaging-Beta */,
+				2536453F2DB49C5B00CA0915 /* FirebaseMessaging */,
+				253645412DB49C5B00CA0915 /* FirebaseRemoteConfig */,
+				253645432DB49C5B00CA0915 /* FirebaseStorage */,
 			);
 			productName = "ilm-quranLearningApp";
 			productReference = 253644012DB4954F00CA0915 /* ilm-quranLearningApp.app */;
@@ -195,6 +238,9 @@
 			);
 			mainGroup = 253643F82DB4954F00CA0915;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				253645322DB49C5B00CA0915 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 253644022DB4954F00CA0915 /* Products */;
 			projectDirPath = "";
@@ -399,6 +445,7 @@
 				DEVELOPMENT_TEAM = ZZQ384H9YM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "ilm-quranLearningApp/Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -428,6 +475,7 @@
 				DEVELOPMENT_TEAM = ZZQ384H9YM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "ilm-quranLearningApp/Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -558,6 +606,65 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		253645322DB49C5B00CA0915 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.11.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		253645332DB49C5B00CA0915 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 253645322DB49C5B00CA0915 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		253645352DB49C5B00CA0915 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 253645322DB49C5B00CA0915 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		253645372DB49C5B00CA0915 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 253645322DB49C5B00CA0915 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		253645392DB49C5B00CA0915 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 253645322DB49C5B00CA0915 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		2536453B2DB49C5B00CA0915 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 253645322DB49C5B00CA0915 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		2536453D2DB49C5B00CA0915 /* FirebaseInAppMessaging-Beta */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 253645322DB49C5B00CA0915 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseInAppMessaging-Beta";
+		};
+		2536453F2DB49C5B00CA0915 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 253645322DB49C5B00CA0915 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		253645412DB49C5B00CA0915 /* FirebaseRemoteConfig */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 253645322DB49C5B00CA0915 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseRemoteConfig;
+		};
+		253645432DB49C5B00CA0915 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 253645322DB49C5B00CA0915 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 253643F92DB4954F00CA0915 /* Project object */;
 }

@@ -6,12 +6,25 @@
 //
 
 import SwiftUI
+import FirebaseCore
+import FirebaseAuth
 
 @main
-struct ilm_quranLearningAppApp: App {
+struct Ilm_quranLearningAppApp: App {
+    @StateObject private var viewModel = AuthViewModel()
+
+    init() {
+        FirebaseApp.configure()
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if viewModel.isSignedIn {
+                ContentView()
+            } else {
+                RegisterView()
+            }
         }
     }
 }
+
