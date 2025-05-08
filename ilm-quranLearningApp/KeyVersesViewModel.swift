@@ -16,22 +16,21 @@ class KeyVersesViewModel: ObservableObject {
 
     func loadKeyVerses() {
         guard let url = Bundle.main.url(forResource: "key_verses", withExtension: "json") else {
-            print("❌ JSON file not found.")
+            print(" JSON file not found.")
             return
         }
-
         do {
-            let data = try Data(contentsOf: url)
+            let data = try Data(contentsOf: url) // loads file into memory
             var decodedData = try JSONDecoder().decode([SurahPosts].self, from: data)
 
-            // Inject surah name into each KeyVerse
+            // Add the surah name into each post
             for index in decodedData.indices {
                 decodedData[index].applySurahNameToPosts()
             }
 
             self.allSurahs = decodedData
         } catch {
-            print("❌ Error loading JSON: \(error)")
+            print("Error loading JSON: \(error)")
         }
     }
 

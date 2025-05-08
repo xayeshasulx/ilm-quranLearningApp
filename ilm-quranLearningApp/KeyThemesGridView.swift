@@ -5,6 +5,7 @@
 //  Created by Ayesha Suleman on 14/04/2025.
 //
 import SwiftUI
+import FirebaseFirestore
 
 struct KeyThemesGridView: View {
     let surah: String
@@ -12,8 +13,7 @@ struct KeyThemesGridView: View {
 
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject var favouritesStore: FavouritesStore
-    @State private var hasLoaded = false
-    @State private var readThemeIDs: Set<String> = []
+    @Environment(\.colorScheme) var colorScheme
 
     var body: some View {
         GeometryReader { geo in
@@ -21,10 +21,9 @@ struct KeyThemesGridView: View {
             let itemWidth = geo.size.width / 3
 
             VStack(spacing: 0) {
-                // Top bar
+                // Top Bar
                 ZStack(alignment: .bottom) {
                     Color(hex: "722345").ignoresSafeArea(edges: .top)
-
                     HStack {
                         Button {
                             presentationMode.wrappedValue.dismiss()
@@ -49,36 +48,17 @@ struct KeyThemesGridView: View {
                 }
                 .frame(height: 56)
 
-                // Surah + Progress
-                ZStack {
-                    Text(surah)
-                        .font(.subheadline)
-                        .frame(maxWidth: .infinity, alignment: .center)
+                // Surah Title
+                Text(surah)
+                    .font(.subheadline)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 10)
 
-                    HStack {
-                        Spacer()
-                        Text("\(readThemeIDs.count)/\(themes.count) read")
-                            .font(.footnote)
-                            .foregroundColor(.gray)
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.top, 10)
-
-
-                if !hasLoaded {
-                    ProgressView().onAppear {
-                        favouritesStore.loadFoldersFromFirestore()
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                            hasLoaded = true
-                        }
-                    }
-                } else {
-                    ScrollView {
-                        LazyVGrid(columns: columns, spacing: 0) {
-                            ForEach(themes) { theme in
-                                themeGridItem(theme: theme, itemWidth: itemWidth)
-                            }
+                ScrollView {
+                    LazyVGrid(columns: columns, spacing: 0) {
+                        ForEach(themes) { theme in
+                            themeGridItem(theme: theme, itemWidth: itemWidth)
                         }
                     }
                 }
@@ -88,15 +68,16 @@ struct KeyThemesGridView: View {
         }
     }
 
+    // Grid Item
     @ViewBuilder
     private func themeGridItem(theme: KeyTheme, itemWidth: CGFloat) -> some View {
         ZStack(alignment: .bottomTrailing) {
             NavigationLink(
-                destination: KeyThemesDetailView(themes: themes, selectedTheme: theme)
-                    .onAppear {
-                        readThemeIDs.insert(theme.id)
-                    }
-                    .environmentObject(favouritesStore)
+                destination: KeyThemesDetailView(
+                    themes: themes,
+                    selectedTheme: theme
+                )
+                .environmentObject(favouritesStore)
             ) {
                 Text(theme.translation)
                     .font(.caption)
@@ -105,8 +86,8 @@ struct KeyThemesGridView: View {
                     .multilineTextAlignment(.center)
                     .padding(6)
                     .frame(width: itemWidth, height: itemWidth)
-                    .background(Color.white)
-                    .border(Color.black, width: 0.5)
+                    .background(colorScheme == .dark ? Color.black : Color.white)
+                    .border(colorScheme == .dark ? Color.white : Color.black, width: 0.5)
             }
 
             if favouritesStore.isFavourited(theme) {
@@ -115,6 +96,9 @@ struct KeyThemesGridView: View {
                     .padding(6)
             }
         }
+        .frame(width: itemWidth, height: itemWidth)
     }
 }
+
+
 

@@ -1177,7 +1177,7 @@
                 },
                 {
                     "title": "35:15 | Humans are poor",
-                    "arabic": "۞ يَٰٓأَيُّهَا ٱلنَّاسُ أَنتُمُ ٱلۡفُقَرَآءُ إِلَى ٱللَّهِۖ وَٱللَّهُ هُوَ ٱلۡغَنِيُّ ٱلۡحَمِيدُ",
+                    "arabic": "يَٰٓأَيُّهَا ٱلنَّاسُ أَنتُمُ ٱلۡفُقَرَآءُ إِلَى ٱللَّهِۖ وَٱللَّهُ هُوَ ٱلۡغَنِيُّ ٱلۡحَمِيدُ",
                     "transliteration": "Ya-ayyuha annasu antumu alfuqarao ila Allahi wallahu huwa alghaniyyu alhameed",
                     "translation": "O mankind, you are those in need of Allah, while Allah is the Free of need, the Praiseworthy."
                 }
@@ -1304,10 +1304,10 @@
                     "translation": "And We have certainly presented for the people in this Qur'an from every [kind of] example - that they might remember."
                 },
                 {
-                    "title": "39:54 | Turn in repentance towards your Lord",
-                    "arabic": "وَأَنِيبُوٓاْ إِلَىٰ رَبِّكُمۡ وَأَسۡلِمُواْ لَهُۥ مِن قَبۡلِ أَن يَأۡتِيَكُمُ ٱلۡعَذَابُ ثُمَّ لَا تُنصَرُونَ",
-                    "transliteration": "Waaneeboo ila rabbikum waaslimoo lahu min qabli an yatiyakumu alAAathabu thumma la tunsaroon",
-                    "translation": "And return [in repentance] to your Lord and submit to Him before the punishment comes upon you; then you will not be helped."
+                    "title": "39:53 | Allah’s Vast Forgiveness",
+                    "arabic": "قُلۡ يَٰعِبَادِيَ ٱلَّذِينَ أَسۡرَفُواْ عَلَىٰٓ أَنفُسِهِمۡ لَا تَقۡنَطُواْ مِن رَّحۡمَةِ ٱللَّهِۚ إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ",
+                    "transliteration": "Qul ya-AAibadiya allatheena asrafoo AAala anfusihim la taqnatoo min rahmati Allahi inna Allaha yaghfiru aththunooba jameeAAan innahu huwa alghafooru arraheem",
+                    "translation": "Say, O My servants who have transgressed against themselves [by sinning], do not despair of the mercy of Allah. Indeed, Allah forgives all sins. Indeed, it is He who is the Forgiving, the Merciful."
                 },
                 {
                     "title": "39:55 | Follow the heart",
@@ -2785,4 +2785,4 @@
                 }
               ]
             }
-]
+         ]

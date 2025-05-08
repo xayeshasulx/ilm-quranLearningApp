@@ -24,7 +24,7 @@ struct AyahInsightsSurahView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // 🔴 Fixed Burgundy Top Bar Only
+            //   Top Bar 
             ZStack(alignment: .bottom) {
                 Color(hex: "722345")
                     .ignoresSafeArea(edges: .top)
@@ -41,7 +41,7 @@ struct AyahInsightsSurahView: View {
 
                     Spacer()
 
-                    Text("Ayah Insights")
+                    Text("Ayat Insights")
                         .font(.title2)
                         .fontWeight(.semibold)
                         .foregroundColor(Color(hex: "D4B4AC"))
@@ -54,10 +54,10 @@ struct AyahInsightsSurahView: View {
             }
             .frame(height: 56)
 
-            // 📜 Scrollable Area (SearchBar + List)
+            // scrollable Area (SearchBar + List)
             ScrollView {
                 VStack(spacing: 12) {
-                    // 🔍 Search Bar inside scroll
+                    // search Bar inside scroll
                     HStack {
                         TextField("Search by Surah Name", text: $searchText)
                             .padding(.vertical, 8)

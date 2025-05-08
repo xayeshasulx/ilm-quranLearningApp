@@ -23,7 +23,7 @@ struct ArabicWord: Codable, Identifiable, Hashable, FavouritableItem {
         case arabic, translation, transliteration, occurrences
     }
 
-    // Custom decoder to generate `id` at decode-time
+    // Custom decoder to generate id at decode  time
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.arabic = try container.decode(String.self, forKey: .arabic)

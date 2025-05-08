@@ -61,13 +61,13 @@ struct AyahInsightsDetailView: View {
 
     private func insightCard(for insight: AyahInsight, index: Int, geo: GeometryProxy) -> some View {
         ZStack {
-            Color.white.ignoresSafeArea()
+            Color(.systemBackground).ignoresSafeArea()
             GeometryReader { innerGeo in
                 VStack {
                     Spacer()
 
                     VStack(spacing: 4) {
-                        Text("Ayah Insight")
+                        Text("Ayat Insight")
                             .font(.headline)
                             .foregroundColor(Color(hex: "A46A79"))
                             .fontWeight(.medium)
@@ -178,7 +178,7 @@ struct AyahInsightsDetailView: View {
 
                 Spacer()
 
-                Text("Ayah Insights")
+                Text("Ayat Insights")
                     .font(.title2)
                     .fontWeight(.semibold)
                     .foregroundColor(Color(hex: "D4B4AC"))
@@ -202,7 +202,7 @@ struct AyahInsightsDetailView: View {
 }
 
 
-import SwiftUI
+// ful text
 
 struct FullInsightsView: View {
     let insight: AyahInsight
@@ -210,7 +210,7 @@ struct FullInsightsView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // 🔝 Top Bar
+            // top Bar
             ZStack(alignment: .bottom) {
                 Color(hex: "722345").ignoresSafeArea(edges: .top)
 
@@ -238,7 +238,7 @@ struct FullInsightsView: View {
             }
             .frame(height: 56)
 
-            // 📝 Content
+            // Contentttt
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     Text(insight.title)

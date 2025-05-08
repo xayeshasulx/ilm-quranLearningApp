@@ -30,7 +30,7 @@ struct HomeView: View {
             let isIpad = geo.size.width > 600
             
             ZStack {
-                Color.white.ignoresSafeArea()
+                Color(.systemBackground).ignoresSafeArea()
                 
                 VStack(spacing: 0) {
                     topBar(isIpad: isIpad)
@@ -45,10 +45,10 @@ struct HomeView: View {
                             ) {
                                 HomeGridButton(title: "Key Verses", destination: AnyView(KeyVersesSurahView()), isIpad: isIpad)
                                 HomeGridButton(title: "Key Themes & Messages", destination: AnyView(KeyThemesSurahView()), isIpad: isIpad)
-                                HomeGridButton(title: "Ayat Insights", destination: AnyView(AyahInsightsSurahView()), isIpad: isIpad)
-                                HomeGridButton(title: "Quranic Supplications", destination: AnyView(QuranicSupplicationsGridView()),    isIpad: isIpad)
-                                HomeGridButton(title: "Arabic Words", destination: AnyView(ArabicWordsGridView()), isIpad: isIpad)
+                                HomeGridButton(title: "Quranic Supplications", destination: AnyView(QuranicSupplicationsGridView()), isIpad: isIpad)
                                 HomeGridButton(title: "Surah Overviews", destination: AnyView(SurahOverviewSurahView()), isIpad: isIpad)
+                                HomeGridButton(title: "Ayat Insights", destination: AnyView(AyahInsightsSurahView()), isIpad: isIpad)
+                                HomeGridButton(title: "Arabic Words", destination: AnyView(ArabicWordsGridView()), isIpad: isIpad)
                             }
                             .padding(.horizontal)
                         }
@@ -66,12 +66,13 @@ struct HomeView: View {
                 .font(isIpad ? .system(size: 36, weight: .semibold) : .title3)
                 .foregroundColor(Color(hex: "D4B4AC"))
                 .frame(maxWidth: .infinity, alignment: .center)
-                .padding(.top, isIpad ? 100 : 70) // Slightly taller top bar
+                .padding(.top, isIpad ? 100 : 70)
             
             if let verse = dailyVerse {
                 VStack(alignment: .leading, spacing: isIpad ? 24 : 12) {
                     Text(verse.title)
                         .font(isIpad ? .title2 : .subheadline)
+                        .multilineTextAlignment(.leading)
                         .foregroundColor(Color(hex: "D4B4AC"))
                     
                     VStack(spacing: isIpad ? 20 : 10) {
@@ -114,7 +115,7 @@ struct HomeView: View {
         }
         
         let allVerses = surahs.flatMap { $0.posts }
-        let shortVerses = allVerses.filter { $0.translation.count <= 180 }
+        let shortVerses = allVerses.filter { $0.translation.count <= 200 }
         
         guard !shortVerses.isEmpty else { return nil }
         
@@ -173,4 +174,3 @@ struct HomeGridButton: View {
 #Preview {
     HomeView()
 }
-

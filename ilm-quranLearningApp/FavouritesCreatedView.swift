@@ -11,6 +11,7 @@ struct FavouritesCreatedView: View {
 
     @EnvironmentObject var favourites: FavouritesStore
     @Environment(\.dismiss) var dismiss
+    @Environment(\.colorScheme) var colorScheme //  DETECT DARKKKKK
 
     @State private var folderName: String = ""
 
@@ -42,7 +43,7 @@ struct FavouritesCreatedView: View {
             .frame(height: 56)
 
             VStack(spacing: 16) {
-                Text("Create new folder")
+                Text("Or create a new folder")
                     .font(.headline)
                     .padding(.top)
 
@@ -54,7 +55,7 @@ struct FavouritesCreatedView: View {
 
                 ScrollView {
                     VStack(spacing: 8) {
-                        ForEach(favourites.themeFolders, id: \.id) { folder in
+                        ForEach(favourites.favFolders, id: \.id) { folder in
                             Button(action: {
                                 save(to: folder.name)
                             }) {
@@ -66,7 +67,9 @@ struct FavouritesCreatedView: View {
                                     Spacer()
                                 }
                                 .padding()
-                                .background(Color(.systemGray6))
+                                .background(
+                                    colorScheme == .dark ? Color.white.opacity(0.05) : Color(.systemGray6) // CHANGEDDDDD
+                                )
                                 .cornerRadius(8)
                             }
                             .contentShape(Rectangle())

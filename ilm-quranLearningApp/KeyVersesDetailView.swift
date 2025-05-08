@@ -17,6 +17,7 @@ struct KeyVersesDetailView: View {
 
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject var favourites: FavouritesStore
+    @AppStorage("selectedArabicFont") var selectedFont: String = "Lateef"
 
     @State private var expandedVerse: KeyVerse?
     @State private var themeForReflectionVerse: KeyVerse?
@@ -37,7 +38,7 @@ struct KeyVersesDetailView: View {
                             }
                             .frame(height: geo.size.height - 56)
                             .frame(maxWidth: .infinity)
-                            .background(Color.white)
+                            .background(Color(.systemBackground))
                             .containerRelativeFrame(.vertical)
                             .id(index)
                         }
@@ -75,7 +76,7 @@ struct KeyVersesDetailView: View {
                 }
             }
         }
-        .background(Color.white.ignoresSafeArea())
+        .background(Color(.systemBackground).ignoresSafeArea())
         .navigationBarHidden(true)
         .navigationBarBackButtonHidden(true)
     }
@@ -132,7 +133,7 @@ struct KeyVersesDetailView: View {
                 .multilineTextAlignment(.center)
 
             Text(verse.arabic)
-                .font(.custom("Lateef-Regular", size: UIFont.preferredFont(forTextStyle: .title1).pointSize))
+                .font(.custom(selectedFont, size: UIFont.preferredFont(forTextStyle: .title1).pointSize))
                 .multilineTextAlignment(.center)
 
             Text(verse.transliteration)
@@ -235,11 +236,12 @@ struct KeyVersesDetailView: View {
     }
 }
 
-
+//  FullVerseView
 
 struct FullVerseView: View {
     let verse: KeyVerse
     @Environment(\.dismiss) var dismiss
+    @AppStorage("selectedArabicFont") var selectedFont: String = "Lateef" // default arabic font
 
     var body: some View {
         VStack(spacing: 20) {
@@ -270,15 +272,25 @@ struct FullVerseView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text(verse.title).font(.title3).bold()
-                    Text(verse.arabic).font(.custom("Lateef-Regular", size: UIFont.preferredFont(forTextStyle: .title1).pointSize))
-                    Text(verse.transliteration).italic().foregroundColor(.gray)
-                    Text(verse.translation).font(.body)
+                    Text(verse.title)
+                        .font(.title3)
+                        .bold()
+
+                    Text(verse.arabic)
+                        .font(.custom(selectedFont, size: UIFont.preferredFont(forTextStyle: .title1).pointSize)) // uses selected font
+
+                    Text(verse.transliteration)
+                        .italic()
+                        .foregroundColor(.gray)
+
+                    Text(verse.translation)
+                        .font(.body)
                 }
                 .padding()
             }
         }
     }
 }
+
 
 

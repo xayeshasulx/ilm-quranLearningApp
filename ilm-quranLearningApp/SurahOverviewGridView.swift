@@ -4,7 +4,6 @@
 //
 //  Created by Ayesha Suleman on 14/04/2025.
 //
-
 import SwiftUI
 
 struct SurahOverviewGridView: View {
@@ -13,8 +12,9 @@ struct SurahOverviewGridView: View {
 
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject var favouritesStore: FavouritesStore
+    @Environment(\.colorScheme) var colorScheme
+
     @State private var hasLoaded = false
-    @State private var readOverviewIDs: Set<String> = []
 
     var body: some View {
         GeometryReader { geo in
@@ -22,7 +22,7 @@ struct SurahOverviewGridView: View {
             let itemWidth = geo.size.width / 3
 
             VStack(spacing: 0) {
-                // 🔝 Top Bar
+                // top Bar
                 ZStack(alignment: .bottom) {
                     Color(hex: "722345").ignoresSafeArea(edges: .top)
 
@@ -44,24 +44,18 @@ struct SurahOverviewGridView: View {
                             .foregroundColor(Color(hex: "D4B4AC"))
 
                         Spacer()
-
-                        Text("\(readOverviewIDs.count)/\(overviews.count) read")
-                            .font(.footnote)
-                            .foregroundColor(.white)
-                            .padding(.trailing, 16)
+                        Spacer().frame(width: 32)
                     }
                     .padding(.vertical, 8)
                 }
                 .frame(height: 56)
 
-                // 📍 Surah Name Centered
-                HStack {
-                    Spacer()
-                    Text(surah)
-                        .font(.subheadline)
-                    Spacer()
-                }
-                .padding(.top, 10)
+                // surah Title Only
+                Text(surah)
+                    .font(.subheadline)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 10)
 
                 if !hasLoaded {
                     ProgressView().onAppear {
@@ -94,9 +88,6 @@ struct SurahOverviewGridView: View {
                     selectedOverview: overview,
                     surahTitle: surah
                 )
-                .onAppear {
-                    readOverviewIDs.insert(overview.id)
-                }
                 .environmentObject(favouritesStore)
             ) {
                 Text(overview.translation)
@@ -106,8 +97,8 @@ struct SurahOverviewGridView: View {
                     .multilineTextAlignment(.center)
                     .padding(6)
                     .frame(width: itemWidth, height: itemWidth)
-                    .background(Color.white)
-                    .border(Color.black, width: 0.5)
+                    .background(colorScheme == .dark ? Color.black : Color.white)
+                    .border(colorScheme == .dark ? Color.white : Color.black, width: 0.5)
             }
 
             if favouritesStore.isFavourited(overview) {
@@ -118,5 +109,7 @@ struct SurahOverviewGridView: View {
         }
     }
 }
+
+
 
 

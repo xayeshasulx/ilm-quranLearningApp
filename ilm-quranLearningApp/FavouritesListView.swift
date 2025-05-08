@@ -32,7 +32,7 @@ struct FavouritesListView: View {
                 }
                 .frame(height: 56)
 
-                if favorites.themeFolders.isEmpty {
+                if favorites.favFolders.isEmpty {
                     Spacer()
                     Text("No folders created yet.")
                         .foregroundColor(.gray)
@@ -41,7 +41,7 @@ struct FavouritesListView: View {
                 } else {
                     ScrollView {
                         VStack(spacing: 12) {
-                            ForEach(favorites.themeFolders) { folder in
+                            ForEach(favorites.favFolders) { folder in
                                 HStack(spacing: 12) {
                                     NavigationLink(destination: FavouritesView(folder: folder)) {
                                         HStack {
@@ -64,7 +64,7 @@ struct FavouritesListView: View {
                                     }
                                 }
                                 .padding()
-                                .background(Color(.systemGray6))
+                                .background(Color(hex: "e4ccc2"))
                                 .cornerRadius(10)
                                 .shadow(radius: 1)
                             }
@@ -99,7 +99,7 @@ struct FavouritesListView: View {
             .alert("Rename Folder", isPresented: $showRenameDialog, actions: {
                 TextField("Folder Name", text: $renameText)
                 Button("Save") {
-                    if let index = favorites.themeFolders.firstIndex(where: { $0.id == selectedFolder?.id }) {
+                    if let index = favorites.favFolders.firstIndex(where: { $0.id == selectedFolder?.id }) {
                         favorites.renameFolder(at: index, to: renameText)
                     }
                 }

@@ -28,7 +28,7 @@ final class ReflectionsStore: ObservableObject {
 
     func save(_ reflection: Reflection, completion: @escaping (Bool) -> Void) {
         guard let uid = Auth.auth().currentUser?.uid else {
-            print("❌ User not authenticated")
+            print("user isnt authenticated")
             completion(false)
             return
         }
@@ -46,7 +46,7 @@ final class ReflectionsStore: ObservableObject {
 
         db.collection("reflections").document(reflection.id).setData(data) { error in
             if let error = error {
-                print("🔥 Error saving reflection:", error.localizedDescription)
+                print("error saving the reflection:", error.localizedDescription)
                 completion(false)
             } else {
                 self.fetchReflections()
@@ -58,7 +58,7 @@ final class ReflectionsStore: ObservableObject {
     func delete(_ reflection: Reflection, completion: ((Bool) -> Void)? = nil) {
         db.collection("reflections").document(reflection.id).delete { error in
             if let error = error {
-                print("🔥 Error deleting reflection:", error.localizedDescription)
+                print("error deleting the reflection:", error.localizedDescription)
                 completion?(false)
             } else {
                 DispatchQueue.main.async {
@@ -71,7 +71,7 @@ final class ReflectionsStore: ObservableObject {
 
     func fetchReflections() {
         guard let uid = Auth.auth().currentUser?.uid else {
-            print("❌ User not authenticated")
+            print("User isnt authenticated")
             return
         }
 
@@ -80,7 +80,7 @@ final class ReflectionsStore: ObservableObject {
             .order(by: "timestamp", descending: true)
             .getDocuments { snapshot, error in
                 if let error = error {
-                    print("🔥 Error fetching reflections:", error.localizedDescription)
+                    print("Error fetching reflections:", error.localizedDescription)
                     return
                 }
 
@@ -105,6 +105,6 @@ final class ReflectionsStore: ObservableObject {
                     }
                 }
             }
-    }
+        }
 }
 

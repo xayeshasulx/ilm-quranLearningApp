@@ -19,13 +19,16 @@ struct ReflectionEditorView: View, Identifiable {
 
     @State private var title: String = ""
     @State private var bodyText: String = ""
-    @State private var isSaving: Bool = false
-    @State private var showError: Bool = false
+    @State private var isSaving = false
+    @State private var showError = false
 
     var body: some View {
         VStack(spacing: 0) {
+            // Top Bar
             ZStack {
-                Color(hex: "722345").ignoresSafeArea(edges: .top)
+                Color(hex: "722345")
+                    .ignoresSafeArea(edges: .top)
+
                 HStack {
                     Button(action: { dismiss() }) {
                         Image(systemName: "chevron.left")
@@ -50,6 +53,7 @@ struct ReflectionEditorView: View, Identifiable {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
+                    // Post
                     if let source = formattedPostText(), !source.isEmpty {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Post:")
@@ -64,12 +68,28 @@ struct ReflectionEditorView: View, Identifiable {
                         }
                     }
 
-                    TextField("Title", text: $title)
-                        .font(.title2)
-                        .padding(.bottom, 4)
+                    // Title
+                    ZStack(alignment: .topLeading) {
+                        if title.isEmpty {
+                            Text("Title")
+                                .foregroundColor(.gray)
+                                .font(.title2)
+                                .padding(.horizontal, 6)
+                                .padding(.top, 10)
+                        }
+
+                        TextEditor(text: $title)
+                            .font(.title2)
+                            .padding(.horizontal, 4)
+                            .padding(.top, 8)
+                            .opacity(title.isEmpty ? 0.85 : 1)
+                    }
+                    .frame(minHeight: 50)
+                    .padding(.bottom, 0)
 
                     Divider()
 
+                    // Body
                     ZStack(alignment: .topLeading) {
                         if bodyText.isEmpty {
                             Text("Type here...")
@@ -79,11 +99,14 @@ struct ReflectionEditorView: View, Identifiable {
                         }
 
                         TextEditor(text: $bodyText)
+                            .font(.body)
+                            .padding(.horizontal, 4)
                             .padding(.top, 8)
                             .opacity(bodyText.isEmpty ? 0.85 : 1)
                     }
                     .frame(minHeight: 300)
 
+                    // Save Button
                     HStack {
                         Button(action: saveReflection) {
                             if isSaving {
@@ -102,6 +125,7 @@ struct ReflectionEditorView: View, Identifiable {
                                     .cornerRadius(12)
                             }
                         }
+                        .disabled(isSaving)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.top, 30)
@@ -109,9 +133,11 @@ struct ReflectionEditorView: View, Identifiable {
                 .padding()
             }
         }
+        .navigationBarHidden(true)
+        .navigationBarBackButtonHidden(true)
         .onAppear {
-            self.title = "" // keep user field empty
-            self.bodyText = prefilledBody
+            title = ""
+            bodyText = prefilledBody
         }
         .alert("Failed to save reflection.", isPresented: $showError) {
             Button("OK", role: .cancel) {}
@@ -149,6 +175,7 @@ struct ReflectionEditorView: View, Identifiable {
         }
     }
 }
+
 
 
 

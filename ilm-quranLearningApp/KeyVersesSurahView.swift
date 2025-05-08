@@ -12,6 +12,7 @@ struct KeyVersesSurahView: View {
     @FocusState private var isSearchFocused: Bool
     @State private var searchText = ""
 
+    
     var filteredSurahs: [String] {
         if searchText.isEmpty {
             return viewModel.surahNames
@@ -22,9 +23,10 @@ struct KeyVersesSurahView: View {
         }
     }
 
+    
     var body: some View {
         VStack(spacing: 0) {
-            // 🔴 Fixed Burgundy Top Bar Only
+            // Fixed Burgundy Top Bar Only
             ZStack(alignment: .bottom) {
                 Color(hex: "722345")
                     .ignoresSafeArea(edges: .top)
@@ -54,10 +56,11 @@ struct KeyVersesSurahView: View {
             }
             .frame(height: 56)
 
-            // 📜 Scrollable Area (SearchBar + List)
+            // Scrollable Area (SearchBar + List)
             ScrollView {
                 VStack(spacing: 12) {
-                    // 🔍 Search Bar inside scroll
+                    // Search Bar inside scroll
+                    
                     HStack {
                         TextField("Search by Surah Name", text: $searchText)
                             .padding(.vertical, 8)

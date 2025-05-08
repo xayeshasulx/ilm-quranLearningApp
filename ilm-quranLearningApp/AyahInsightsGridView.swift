@@ -12,8 +12,9 @@ struct AyahInsightsGridView: View {
 
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject var favouritesStore: FavouritesStore
+    @Environment(\.colorScheme) var colorScheme
+
     @State private var hasLoaded = false
-    @State private var readInsightIDs: Set<String> = []
 
     var body: some View {
         GeometryReader { geo in
@@ -21,7 +22,7 @@ struct AyahInsightsGridView: View {
             let itemWidth = geo.size.width / 3
 
             VStack(spacing: 0) {
-                // 🔝 Top Bar with Progress
+                // top Bar
                 ZStack(alignment: .bottom) {
                     Color(hex: "722345").ignoresSafeArea(edges: .top)
 
@@ -37,23 +38,18 @@ struct AyahInsightsGridView: View {
 
                         Spacer()
 
-                        Text("Ayah Insights")
+                        Text("Ayat Insights")
                             .font(.title2)
                             .fontWeight(.semibold)
                             .foregroundColor(Color(hex: "D4B4AC"))
 
                         Spacer()
-
-                        Text("\(readInsightIDs.count)/\(insights.count) read")
-                            .font(.footnote)
-                            .foregroundColor(.white)
-                            .padding(.trailing, 16)
+                        Spacer().frame(width: 32)
                     }
                     .padding(.vertical, 8)
                 }
                 .frame(height: 56)
 
-                // Surah Centered
                 Text(surah)
                     .font(.subheadline)
                     .padding(.top, 10)
@@ -79,7 +75,6 @@ struct AyahInsightsGridView: View {
             .navigationBarBackButtonHidden(true)
         }
     }
-
     @ViewBuilder
     private func insightGridItem(insight: AyahInsight, itemWidth: CGFloat) -> some View {
         let enrichedInsights = insights.map {
@@ -94,15 +89,12 @@ struct AyahInsightsGridView: View {
                     selectedInsight: selected,
                     surahTitle: surah
                 )
-                .onAppear {
-                    readInsightIDs.insert(insight.id)
-                }
                 .environmentObject(favouritesStore)
             ) {
                 VStack(spacing: 0) {
                     Text(insight.title)
                         .font(.caption2)
-                        .foregroundColor(.black)
+                        .foregroundColor(Color(.label))
                         .lineLimit(1)
                         .padding(4)
 
@@ -114,8 +106,8 @@ struct AyahInsightsGridView: View {
                         .padding(6)
                 }
                 .frame(width: itemWidth, height: itemWidth)
-                .background(Color.white)
-                .border(Color.black, width: 0.5)
+                .background(colorScheme == .dark ? Color.black : Color.white)
+                .border(colorScheme == .dark ? Color.white : Color.black, width: 0.5)
             }
 
             if favouritesStore.isFavourited(insight) {
@@ -126,5 +118,7 @@ struct AyahInsightsGridView: View {
         }
     }
 }
+
+
 
 

@@ -10,8 +10,8 @@ struct QuranicSupplicationsGridView: View {
     @StateObject private var viewModel = QuranicSupplicationsViewModel()
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject var favouritesStore: FavouritesStore
+    @Environment(\.colorScheme) var colorScheme
     @State private var hasLoaded = false
-    @State private var readSuppIDs: Set<String> = []
 
     var body: some View {
         GeometryReader { geo in
@@ -47,16 +47,6 @@ struct QuranicSupplicationsGridView: View {
                 }
                 .frame(height: 56)
 
-                // 📊 Progress Indicator below top bar
-                HStack {
-                    Spacer()
-                    Text("\(readSuppIDs.count)/\(viewModel.supplications.count) read")
-                        .font(.footnote)
-                        .foregroundColor(.gray)
-                        .padding(.horizontal, 16)
-                        .padding(.top, 10)
-                }
-
                 if !hasLoaded {
                     ProgressView().onAppear {
                         favouritesStore.loadFoldersFromFirestore()
@@ -87,15 +77,12 @@ struct QuranicSupplicationsGridView: View {
                     supplications: viewModel.supplications,
                     selected: supp
                 )
-                .onAppear {
-                    readSuppIDs.insert(supp.id)
-                }
                 .environmentObject(favouritesStore)
             ) {
                 VStack(spacing: 0) {
                     Text(supp.reference)
                         .font(.caption2)
-                        .foregroundColor(.black)
+                        .foregroundColor(Color(.label))
                         .lineLimit(1)
                         .padding(4)
 
@@ -107,8 +94,8 @@ struct QuranicSupplicationsGridView: View {
                         .padding(6)
                 }
                 .frame(width: itemWidth, height: itemWidth)
-                .background(Color.white)
-                .border(Color.black, width: 0.5)
+                .background(colorScheme == .dark ? Color.black : Color.white)
+                .border(colorScheme == .dark ? Color.white : Color.black, width: 0.5)
             }
 
             if favouritesStore.isFavourited(supp) {
@@ -119,6 +106,7 @@ struct QuranicSupplicationsGridView: View {
         }
     }
 }
+
 
 
 

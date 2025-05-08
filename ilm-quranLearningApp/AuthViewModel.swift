@@ -7,8 +7,6 @@
 import Foundation
 import FirebaseAuth
 import FirebaseFirestore
-import FirebaseStorage
-import UIKit
 
 @MainActor
 class AuthViewModel: ObservableObject {
@@ -18,9 +16,6 @@ class AuthViewModel: ObservableObject {
     @Published var confirmPassword: String = ""
 
     @Published var isSignedIn: Bool = false
-    @Published var profileImageURL: URL?
-
-    // Field-level validation
     @Published var usernameError: String?
     @Published var emailError: String?
     @Published var passwordError: String?
@@ -29,12 +24,11 @@ class AuthViewModel: ObservableObject {
     init() {
         self.isSignedIn = Auth.auth().currentUser != nil
         if isSignedIn {
-            Task {
-                await loadUserData()
-            }
+            Task { await loadUserData() }
         }
     }
 
+    //  Register
     func register() async {
         guard await validateFields() else { return }
 
@@ -45,8 +39,7 @@ class AuthViewModel: ObservableObject {
             let userData: [String: Any] = [
                 "username": username,
                 "email": email,
-                "createdAt": FieldValue.serverTimestamp(),
-                "profileImageURL": ""
+                "createdAt": FieldValue.serverTimestamp()
             ]
 
             try await Firestore.firestore()
@@ -55,66 +48,33 @@ class AuthViewModel: ObservableObject {
                 .setData(userData)
 
             isSignedIn = true
-            print("✅ Registered: \(user.uid)")
+            await loadUserData()
+            print("Registered user: \(user.uid)")
         } catch {
             handleAuthError(error)
         }
     }
 
+    // Login
     func login() async {
         do {
             let result = try await Auth.auth().signIn(withEmail: email, password: password)
             isSignedIn = true
-            print("✅ Logged in: \(result.user.uid)")
             await loadUserData()
+            print("Logged in user: \(result.user.uid)")
         } catch {
             handleAuthError(error)
         }
     }
 
+    // Logout
     func logout() {
         try? Auth.auth().signOut()
         isSignedIn = false
         reset()
     }
 
-    func saveProfileImage(_ data: Data?) async {
-        guard let uid = Auth.auth().currentUser?.uid else { return }
-        let storageRef = Storage.storage().reference().child("profile_images/\(uid).jpg")
-
-        do {
-            if let imageData = data {
-                _ = try await storageRef.putDataAsync(imageData)
-                let downloadURL = try await storageRef.downloadURL()
-
-                //  Fix: construct dictionary on MainActor
-                let update: [String: Any] = await MainActor.run {
-                    self.profileImageURL = downloadURL
-                    return ["profileImageURL": downloadURL.absoluteString]
-                }
-
-                try await Firestore.firestore()
-                    .collection("users")
-                    .document(uid)
-                    .updateData(update)
-            } else {
-                // Fix for delete case too
-                let deleteUpdate: [String: Any] = await MainActor.run {
-                    self.profileImageURL = nil
-                    return ["profileImageURL": FieldValue.delete()]
-                }
-
-                try await Firestore.firestore()
-                    .collection("users")
-                    .document(uid)
-                    .updateData(deleteUpdate)
-            }
-
-        } catch {
-            print("❌ Failed to save profile image: \(error.localizedDescription)")
-        }
-    }
-
+    // Load User Data
     func loadUserData() async {
         guard let uid = Auth.auth().currentUser?.uid else { return }
 
@@ -128,16 +88,107 @@ class AuthViewModel: ObservableObject {
 
             self.username = data["username"] as? String ?? ""
             self.email = data["email"] as? String ?? ""
-            if let urlStr = data["profileImageURL"] as? String {
-                self.profileImageURL = URL(string: urlStr)
-            }
         } catch {
-            print("❌ Failed to load user data: \(error.localizedDescription)")
+            print("Failed to load user data: \(error.localizedDescription)")
         }
     }
 
+    func updateUserDetails(newUsername: String, newEmail: String) async {
+        guard let user = Auth.auth().currentUser else {
+            emailError = "User not found."
+            return
+        }
+
+        usernameError = nil
+        emailError = nil
+
+        let trimmedUsername = newUsername.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedEmail = newEmail.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        var updates: [String: Any] = [:]
+        var isValid = true
+
+        // Username validation
+        if trimmedUsername.isEmpty {
+            usernameError = "Username is required."
+            isValid = false
+        } else if trimmedUsername != username {
+            do {
+                let usernameSnapshot = try await Firestore.firestore()
+                    .collection("users")
+                    .whereField("username", isEqualTo: trimmedUsername)
+                    .getDocuments()
+
+                if !usernameSnapshot.isEmpty {
+                    usernameError = "Username is already taken."
+                    isValid = false
+                } else {
+                    updates["username"] = trimmedUsername
+                }
+            } catch {
+                usernameError = "Username is already taken."
+                isValid = false
+            }
+        }
+
+        // Email validation
+        if trimmedEmail.isEmpty {
+            emailError = "Email is required."
+            isValid = false
+        } else if !trimmedEmail.contains("@") || !trimmedEmail.contains(".") {
+            emailError = "Enter a valid email address."
+            isValid = false
+        } else if trimmedEmail != email {
+            do {
+                let emailSnapshot = try await Firestore.firestore()
+                    .collection("users")
+                    .whereField("email", isEqualTo: trimmedEmail)
+                    .getDocuments()
+
+                if !emailSnapshot.isEmpty {
+                    emailError = "Email is already taken."
+                    isValid = false
+                } else {
+                    updates["email"] = trimmedEmail
+                }
+            } catch {
+                emailError = "Email is already taken."
+                isValid = false
+            }
+        }
+
+        // Only attempt Firestore update if valid and something has changed
+        if !isValid || updates.isEmpty {
+            return
+        }
+
+        do {
+            try await Firestore.firestore()
+                .collection("users")
+                .document(user.uid)
+                .updateData(updates)
+
+            await MainActor.run {
+                if let u = updates["username"] as? String { self.username = u }
+                if let e = updates["email"] as? String { self.email = e }
+            }
+
+            print(" User details updated.")
+
+        } catch {
+            await MainActor.run {
+                emailError = "Failed to update user info in database."
+            }
+        }
+    }
+
+
+
+// error stuff 
+
+
+    // validate fields :p
     private func validateFields() async -> Bool {
-        // Reset all errors
         usernameError = nil
         emailError = nil
         passwordError = nil
@@ -178,11 +229,12 @@ class AuthViewModel: ObservableObject {
         return isValid
     }
 
+    // Error handling
     private func handleAuthError(_ error: Error) {
         if let errCode = AuthErrorCode(rawValue: (error as NSError).code) {
             switch errCode {
             case .emailAlreadyInUse:
-                emailError = "Email is already registered."
+                emailError = "Email is already taken."
             case .invalidEmail:
                 emailError = "Please enter a valid email address."
             case .weakPassword:
@@ -192,21 +244,26 @@ class AuthViewModel: ObservableObject {
             case .userNotFound:
                 emailError = "No account found with this email."
             default:
-                emailError = error.localizedDescription
+                passwordError = "Something went wrong. Please try again."
             }
+        } else {
+            passwordError = "An unexpected error occurred."
         }
     }
 
+    //  Reset
     func reset() {
         username = ""
         email = ""
         password = ""
         confirmPassword = ""
-        profileImageURL = nil
         usernameError = nil
         emailError = nil
         passwordError = nil
         confirmPasswordError = nil
     }
 }
+
+
+
 

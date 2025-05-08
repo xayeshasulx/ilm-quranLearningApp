@@ -5,9 +5,9 @@
 //  Created by Ayesha Suleman on 12/04/2025.
 //
 
-// Extensions.swift
 import SwiftUI
 
+// the burgandy colorrr x
 extension Color {
     init(hex: String) {
         let scanner = Scanner(string: hex)

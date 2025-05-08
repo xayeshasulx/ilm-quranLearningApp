@@ -93,7 +93,7 @@ struct RegisterView: View {
             .background(Color(hex: "722345"))
             .ignoresSafeArea()
         }
-        // ✅ Prevent back swipe
+        // Prevent back swipe
         .fullScreenCover(isPresented: $showLogin) {
             LoginView()
         }

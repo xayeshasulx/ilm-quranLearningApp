@@ -30,8 +30,38 @@
     "occurrences": "This occurs 81 times in the Qur'an."
   },
   {
+    "arabic": "أَنَا",
+    "translation": "I",
+    "transliteration": "I",
+    "occurrences": "This occurs 68 times in the Qur'an."
+  },
+  {
+    "arabic": "أَنْتُمْ",
+    "translation": "you all",
+    "transliteration": "antum",
+    "occurrences": "This occurs 135 times in the Qur'an."
+  },
+  {
+    "arabic": "نَحْنُ",
+    "translation": "we",
+    "transliteration": "nahnu",
+    "occurrences": "This occurs 86 times in the Qur'an."
+  },
+  {
+      "arabic": "من",
+      "translation": "who",
+      "transliteration": "man",
+      "occurrences": "This occurs 831 times in the Qur'an."
+    },
+    {
+      "arabic": "هلْ",
+      "translation": "Is, Do, Are",
+      "transliteration": "hal",
+      "occurrences": "This occurs 93 times in the Qur'an."
+    },
+    {
     "arabic": "خَيْرٌ",
-    "translation": "Good",
+    "translation": "Best",
     "transliteration": "khayrun",
     "occurrences": "This occurs 180 times in the Qur'an."
   },

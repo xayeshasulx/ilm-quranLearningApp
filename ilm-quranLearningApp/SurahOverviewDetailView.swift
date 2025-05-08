@@ -57,7 +57,7 @@ struct SurahOverviewDetailView: View {
 
     private func overviewCard(for overview: SurahOverview, index: Int, geo: GeometryProxy) -> some View {
         ZStack {
-            Color.white.ignoresSafeArea()
+            Color(.systemBackground).ignoresSafeArea() // CHANGES
             GeometryReader { innerGeo in
                 VStack {
                     Spacer()

@@ -5,6 +5,7 @@
 //  Created by Ayesha Suleman on 14/04/2025.
 //
 import SwiftUI
+import FirebaseFirestore
 
 struct KeyThemesDetailView: View {
     let themes: [KeyTheme]
@@ -38,7 +39,11 @@ struct KeyThemesDetailView: View {
                 .scrollTargetBehavior(.paging)
                 .ignoresSafeArea()
                 .overlay(alignment: .top) { topBar }
-                .sheet(item: $expandedTheme) { FullThemeView(theme: $0) }
+
+                .sheet(item: $expandedTheme) {
+                    FullThemeView(theme: $0)
+                }
+
                 .sheet(item: $themeForReflection) {
                     ReflectionEditorView(
                         prefilledTitle: "",
@@ -46,8 +51,9 @@ struct KeyThemesDetailView: View {
                         prefilledSourceText: $0.translation
                     )
                 }
-                .sheet(item: $selectedItemForFolder) { wrapper in
-                    FavouritesCreatedView(item: wrapper.item)
+
+                .sheet(item: $selectedItemForFolder) {
+                    FavouritesCreatedView(item: $0.item)
                         .environmentObject(favourites)
                 }
             }
@@ -58,57 +64,53 @@ struct KeyThemesDetailView: View {
 
     private func themeCard(for theme: KeyTheme, index: Int, geo: GeometryProxy) -> some View {
         ZStack {
-            Color.white.ignoresSafeArea()
-            GeometryReader { innerGeo in
-                VStack {
-                    Spacer()
+            Color(.systemBackground).ignoresSafeArea()
 
-                    VStack(spacing: 4) {
-                        Text(theme.categoryLabel)
-                            .font(.headline)
-                            .foregroundColor(Color(hex: "A46A79"))
-                            .fontWeight(.medium)
+            VStack {
+                Spacer()
 
-                        if !theme.surahName.isEmpty {
-                            Text(theme.surahName)
-                                .font(.subheadline)
-                                .foregroundColor(Color(hex: "A46A79"))
-                        }
-                    }
-                    .padding(.top, 72)
+                VStack(spacing: 4) {
+                    Text(theme.categoryLabel)
+                        .font(.headline)
+                        .foregroundColor(Color(hex: "A46A79"))
+                        .fontWeight(.medium)
 
-                    // MATCH SPACING FROM KEY VERSES
-                    VStack(spacing: 20) {
-                        Text(theme.translation)
-                            .font(.body)
-                            .multilineTextAlignment(.leading)
-                            .lineLimit(shouldLimit(theme) ? 15 : nil)
-
-                        if shouldLimit(theme) {
-                            Button("Expand") {
-                                expandedTheme = theme
-                            }
+                    if !theme.surahName.isEmpty {
+                        Text(theme.surahName)
                             .font(.subheadline)
-                            .foregroundColor(Color(hex: "722345"))
-                        }
+                            .foregroundColor(Color(hex: "A46A79"))
                     }
-                    .padding(.top, 24) //  this matches other style
-                    .padding(.horizontal, 20)
-
-                    Spacer()
-
-                    actionButtons(for: theme)
-                        .padding(.bottom, 32)
                 }
-                .frame(width: innerGeo.size.width, height: innerGeo.size.height)
+                .padding(.top, 72)
+
+                VStack(spacing: 20) {
+                    Text(theme.translation)
+                        .font(.body)
+                        .multilineTextAlignment(.leading)
+                        .lineLimit(shouldLimit(theme) ? 15 : nil)
+
+                    if shouldLimit(theme) {
+                        Button("Expand") {
+                            expandedTheme = theme
+                        }
+                        .font(.subheadline)
+                        .foregroundColor(Color(hex: "722345"))
+                    }
+                }
+                .padding(.top, 24)
+                .padding(.horizontal, 20)
+
+                Spacer()
+
+                actionButtons(for: theme)
+                    .padding(.bottom, 32)
             }
+            .frame(width: geo.size.width, height: geo.size.height - 56)
         }
         .frame(height: geo.size.height - 56)
         .containerRelativeFrame(.vertical)
         .id(index)
     }
-
-
 
     private func actionButtons(for theme: KeyTheme) -> some View {
         HStack(spacing: 20) {
@@ -195,6 +197,7 @@ struct KeyThemesDetailView: View {
         window.rootViewController?.present(activityVC, animated: true)
     }
 }
+
 
 
 // MARK: - Full View Modal

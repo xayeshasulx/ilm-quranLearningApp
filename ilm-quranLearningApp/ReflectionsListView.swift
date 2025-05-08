@@ -20,7 +20,7 @@ struct ReflectionsListView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                // 🔝 Top Bar
+                // Top Bar
                 ZStack(alignment: .center) {
                     Color(hex: "722345").ignoresSafeArea(edges: .top)
                     
@@ -31,7 +31,7 @@ struct ReflectionsListView: View {
                 }
                 .frame(height: 56)
                 
-                // 🧾 Reflections List
+                // Reflections List
                 ScrollView {
                     VStack(spacing: 12) {
                         ForEach(sortedReflections) { reflection in
@@ -96,11 +96,12 @@ struct ReflectionsListView: View {
                     .font(.headline)
                     .fontWeight(.bold)
                     .lineLimit(1)
+                    .foregroundColor(Color(hex: "443454"))
                 
                 Text(reflection.body.isEmpty ? "Untitled" : reflection.body)
                     .font(.subheadline)
-                    .foregroundColor(.secondary)
                     .lineLimit(1)
+                    .foregroundColor(Color(hex: "443454"))
                 
                 Text(reflection.timestamp, style: .date)
                     .font(.caption)

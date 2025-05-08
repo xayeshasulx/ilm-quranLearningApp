@@ -8,7 +8,8 @@ import SwiftUI
 import FirebaseFirestore
 import FirebaseAuth
 
-// MARK: - Protocol
+// Protocol
+
 protocol FavouritableItem: Identifiable, Hashable, Codable {
     var id: String { get }
     var translation: String { get }
@@ -17,7 +18,7 @@ protocol FavouritableItem: Identifiable, Hashable, Codable {
     var surahName: String { get }
 }
 
-// MARK: - Folder
+//  Folder
 struct FavouriteThemeFolder: Identifiable, Equatable {
     let id = UUID()
     var name: String
@@ -28,49 +29,49 @@ struct FavouriteThemeFolder: Identifiable, Equatable {
     }
 }
 
-// MARK: - Store
+// - Store
 class FavouritesStore: ObservableObject {
-    @Published var themeFolders: [FavouriteThemeFolder] = []
+    @Published var favFolders: [FavouriteThemeFolder] = []
     private let db = Firestore.firestore()
 
     init() {
         loadFoldersFromFirestore()
     }
 
-    // MARK: - Public Methods
+    //  Public Methods
 
     func toggleFavourite(_ item: any FavouritableItem, to folderName: String) {
         let name = folderName.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty else { return }
 
-        if let index = themeFolders.firstIndex(where: { $0.name == name }) {
-            if let existing = themeFolders[index].items.firstIndex(where: { $0.id == item.id && $0.itemType == item.itemType }) {
-                themeFolders[index].items.remove(at: existing)
+        if let index = favFolders.firstIndex(where: { $0.name == name }) {
+            if let existing = favFolders[index].items.firstIndex(where: { $0.id == item.id && $0.itemType == item.itemType }) {
+                favFolders[index].items.remove(at: existing)
             } else {
-                themeFolders[index].items.append(item)
+                favFolders[index].items.append(item)
             }
-            saveFolderToFirestore(themeFolders[index])
+            saveFolderToFirestore(favFolders[index])
         } else {
             let newFolder = FavouriteThemeFolder(name: name, items: [item])
-            themeFolders.append(newFolder)
+            favFolders.append(newFolder)
             saveFolderToFirestore(newFolder)
         }
     }
 
     func isFavourited(_ item: any FavouritableItem) -> Bool {
-        themeFolders.contains {
+        favFolders.contains {
             $0.items.contains { $0.id == item.id && $0.itemType == item.itemType }
         }
     }
 
     func removeFromFavourites(_ item: any FavouritableItem) {
-        for index in themeFolders.indices {
-            if themeFolders[index].items.contains(where: { $0.id == item.id && $0.itemType == item.itemType }) {
-                themeFolders[index].items.removeAll(where: { $0.id == item.id && $0.itemType == item.itemType })
-                if themeFolders[index].items.isEmpty {
-                    deleteFolder(themeFolders[index])
+        for index in favFolders.indices {
+            if favFolders[index].items.contains(where: { $0.id == item.id && $0.itemType == item.itemType }) {
+                favFolders[index].items.removeAll(where: { $0.id == item.id && $0.itemType == item.itemType })
+                if favFolders[index].items.isEmpty {
+                    deleteFolder(favFolders[index])
                 } else {
-                    saveFolderToFirestore(themeFolders[index])
+                    saveFolderToFirestore(favFolders[index])
                 }
                 break
             }
@@ -78,16 +79,22 @@ class FavouritesStore: ObservableObject {
     }
 
     func renameFolder(at index: Int, to newName: String) {
-        var updated = themeFolders[index]
-        updated.name = newName
-        themeFolders[index] = updated
-        saveFolderToFirestore(updated)
+        guard index >= 0 && index < favFolders.count else { return }
+        let oldFolder = favFolders[index]
+        let updatedFolder = FavouriteThemeFolder(name: newName, items: oldFolder.items)
+        // remove old folder from Firestore
+        deleteFolder(oldFolder)
+        // replace folder
+        favFolders[index] = updatedFolder
+        // save updated folder
+        saveFolderToFirestore(updatedFolder)
     }
 
-    func deleteFolder(_ folder: FavouriteThemeFolder) {
-        themeFolders.removeAll { $0 == folder }
-        guard let uid = Auth.auth().currentUser?.uid else { return }
 
+
+    func deleteFolder(_ folder: FavouriteThemeFolder) {
+        favFolders.removeAll { $0 == folder }
+        guard let uid = Auth.auth().currentUser?.uid else { return }
         db.collection("favourites")
             .whereField("uid", isEqualTo: uid)
             .whereField("name", isEqualTo: folder.name)
@@ -96,9 +103,9 @@ class FavouritesStore: ObservableObject {
                     self.db.collection("favourites").document($0.documentID).delete()
                 }
             }
-    }
+        }
 
-    // MARK: - Firestore
+    // Firestore
 
     private func saveFolderToFirestore(_ folder: FavouriteThemeFolder) {
         guard let uid = Auth.auth().currentUser?.uid else { return }
@@ -152,18 +159,24 @@ class FavouritesStore: ObservableObject {
             .whereField("name", isEqualTo: folder.name)
             .getDocuments { snapshot, _ in
                 if let doc = snapshot?.documents.first {
-                    self.db.collection("favourites").document(doc.documentID).setData(payload)
+                    self.db.collection("favourites").document(doc.documentID).setData(payload) { _ in
+                        self.loadFoldersFromFirestore()
+                    }
                 } else {
-                    self.db.collection("favourites").addDocument(data: payload)
+                    self.db.collection("favourites").addDocument(data: payload) { _ in
+                        self.loadFoldersFromFirestore()
+                    }
                 }
             }
     }
+
 
     func loadFoldersFromFirestore() {
         guard let uid = Auth.auth().currentUser?.uid else { return }
 
         db.collection("favourites")
             .whereField("uid", isEqualTo: uid)
+            .order(by: "createdAt", descending: true) // Order by newest first
             .getDocuments { snapshot, _ in
                 guard let docs = snapshot?.documents else { return }
 
@@ -188,13 +201,7 @@ class FavouritesStore: ObservableObject {
 
                         switch type {
                         case "theme":
-                            favouritable = KeyTheme(
-                                id: id,
-                                translation: translation,
-                                categoryLabel: category,
-                                surahName: surah
-                            )
-
+                            favouritable = KeyTheme(id: id, translation: translation, categoryLabel: category, surahName: surah)
                         case "verse":
                             favouritable = KeyVerse(
                                 id: id,
@@ -205,22 +212,10 @@ class FavouritesStore: ObservableObject {
                                 categoryLabel: category,
                                 surahName: surah
                             )
-
                         case "overview":
-                            favouritable = SurahOverview(
-                                id: id,
-                                translation: translation,
-                                surahName: surah
-                            )
-
+                            favouritable = SurahOverview(id: id, translation: translation, surahName: surah)
                         case "ayah":
-                            favouritable = AyahInsight(
-                                id: id,
-                                title: itemData["title"] as? String ?? "—",
-                                translation: translation,
-                                surahName: surah
-                            )
-
+                            favouritable = AyahInsight(id: id, title: itemData["title"] as? String ?? "—", translation: translation, surahName: surah)
                         case "arabic":
                             favouritable = ArabicWord(
                                 id: id,
@@ -229,7 +224,6 @@ class FavouritesStore: ObservableObject {
                                 transliteration: itemData["transliteration"] as? String ?? "—",
                                 occurrences: itemData["occurrences"] as? String ?? "—"
                             )
-
                         case "supplication":
                             favouritable = QuranicSupplication(
                                 id: id,
@@ -239,7 +233,6 @@ class FavouritesStore: ObservableObject {
                                 translation: translation,
                                 notes: itemData["notes"] as? String ?? ""
                             )
-
                         default:
                             favouritable = nil
                         }
@@ -254,7 +247,7 @@ class FavouritesStore: ObservableObject {
                 }
 
                 DispatchQueue.main.async {
-                    self.themeFolders = loadedFolders
+                    self.favFolders = loadedFolders
                 }
             }
     }

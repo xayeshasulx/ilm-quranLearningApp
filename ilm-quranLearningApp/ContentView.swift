@@ -6,7 +6,7 @@
 //
 import SwiftUI
 
-// MARK: - Custom EnvironmentKey for Tab Control
+// Custom EnvironmentKey for Tab Control
 private struct SelectedTabKey: EnvironmentKey {
     static var defaultValue: Binding<Int> = .constant(0)
 }
@@ -18,12 +18,14 @@ extension EnvironmentValues {
     }
 }
 
-// MARK: - Main App Shell
+//  Main App
 struct ContentView: View {
     @StateObject private var viewModel = AuthViewModel()
     @StateObject private var favoritesStore = FavouritesStore()
     @StateObject private var reflectionsStore = ReflectionsStore()
     @State private var selectedTab = 0
+
+    @EnvironmentObject var appearanceManager: AppearanceManager //
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -68,15 +70,16 @@ struct ContentView: View {
                 .tag(4)
         }
         .tint(Color(hex: "722345"))
+        .preferredColorScheme(appearanceManager.selectedAppearance) //  Apply these
         .environment(\.horizontalSizeClass, .compact)
         .environmentObject(viewModel)
         .environmentObject(favoritesStore)
         .environmentObject(reflectionsStore)
-        .environment(\.selectedTabIndex, $selectedTab) // ✅ Inject for external control
+        .environment(\.selectedTabIndex, $selectedTab)
     }
 }
 
-// MARK: - Navigation Wrapper Helper
+// Navigation Wrapper 
 extension View {
     func navigationWrapper() -> some View {
         NavigationStack {
@@ -87,11 +90,14 @@ extension View {
     }
 }
 
-
 #Preview {
     ContentView()
         .environmentObject(AuthViewModel())
         .environmentObject(FavouritesStore())
         .environmentObject(ReflectionsStore())
+        .environmentObject(ProfileImageManager())
+        .environmentObject(WeeklyChallengeStore())
+        .environmentObject(AppearanceManager())
 }
+
 

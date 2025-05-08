@@ -10,8 +10,9 @@ struct ArabicWordsGridView: View {
     @StateObject private var viewModel = ArabicWordsViewModel()
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject var favouritesStore: FavouritesStore
+    @Environment(\.colorScheme) var colorScheme
+
     @State private var hasLoaded = false
-    @State private var readWordIDs: Set<String> = []
 
     var body: some View {
         GeometryReader { geo in
@@ -19,7 +20,7 @@ struct ArabicWordsGridView: View {
             let itemWidth = geo.size.width / 3
 
             VStack(spacing: 0) {
-                // 🔝 Top Bar
+                // top Bar
                 ZStack(alignment: .bottom) {
                     Color(hex: "722345").ignoresSafeArea(edges: .top)
 
@@ -44,16 +45,6 @@ struct ArabicWordsGridView: View {
                     .padding(.vertical, 8)
                 }
                 .frame(height: 56)
-
-                // 📊 Progress Indicator below top bar
-                HStack {
-                    Spacer()
-                    Text("\(readWordIDs.count)/\(viewModel.words.count) read")
-                        .font(.footnote)
-                        .foregroundColor(.gray)
-                        .padding(.horizontal, 16)
-                        .padding(.top, 10)
-                }
 
                 if !hasLoaded {
                     ProgressView().onAppear {
@@ -82,15 +73,12 @@ struct ArabicWordsGridView: View {
         ZStack(alignment: .bottomTrailing) {
             NavigationLink(
                 destination: ArabicWordsDetailView(words: viewModel.words, selected: word)
-                    .onAppear {
-                        readWordIDs.insert(word.id)
-                    }
                     .environmentObject(favouritesStore)
             ) {
                 VStack(spacing: 0) {
                     Text(word.arabic)
                         .font(.custom("Lateef-Regular", size: UIFont.preferredFont(forTextStyle: .title3).pointSize))
-                        .foregroundColor(.black)
+                        .foregroundColor(Color(.label))
                         .lineLimit(1)
                         .padding(4)
 
@@ -102,8 +90,8 @@ struct ArabicWordsGridView: View {
                         .padding(6)
                 }
                 .frame(width: itemWidth, height: itemWidth)
-                .background(Color.white)
-                .border(Color.black, width: 0.5)
+                .background(colorScheme == .dark ? Color.black : Color.white)
+                .border(colorScheme == .dark ? Color.white : Color.black, width: 0.5)
             }
 
             if favouritesStore.isFavourited(word) {
@@ -114,6 +102,8 @@ struct ArabicWordsGridView: View {
         }
     }
 }
+
+
 
 
 

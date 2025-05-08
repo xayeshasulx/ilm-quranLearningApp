@@ -16,81 +16,108 @@ struct ReflectionCreateNewView: View {
     @State private var showError = false
 
     var body: some View {
-        VStack(spacing: 0) {
-            // Top bar
-            ZStack(alignment: .bottom) {
-                Color(hex: "722345").ignoresSafeArea(edges: .top)
+        ZStack(alignment: .top) {
+            Color(.systemBackground)
+                .ignoresSafeArea()
 
-                HStack {
-                    Button(action: { dismiss() }) {
-                        Image(systemName: "chevron.left")
-                            .font(.title2)
-                            .foregroundColor(.white)
-                    }
-                    .padding(.leading, 16)
-
-                    Spacer()
-
-                    Text("New Reflection")
-                        .font(.title2)
-                        .fontWeight(.semibold)
-                        .foregroundColor(Color(hex: "D4B4AC"))
-
-                    Spacer()
-                    Spacer().frame(width: 32)
-                }
-                .padding(.bottom, 8)
-            }
-            .frame(height: 56)
-
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    TextField("Title", text: $title)
-                        .font(.title2)
-                        .padding(.bottom, 4)
-
-                    Divider()
-
-                    ZStack(alignment: .topLeading) {
-                        if bodyText.isEmpty {
-                            Text("Type here...")
-                                .foregroundColor(.gray)
-                                .padding(.top, 18)
-                                .padding(.horizontal, 6)
-                        }
-
-                        TextEditor(text: $bodyText)
-                            .padding(.top, 8)
-                            .opacity(bodyText.isEmpty ? 0.85 : 1)
-                    }
-                    .frame(minHeight: 300)
+            VStack(spacing: 0) {
+                // Top Bar
+                ZStack {
+                    Color(hex: "722345")
+                        .ignoresSafeArea(edges: .top)
 
                     HStack {
-                        Button(action: saveReflection) {
-                            if isSaving {
-                                ProgressView()
-                                    .frame(width: 300)
-                                    .padding()
-                                    .background(Color(hex: "A46A79"))
-                                    .foregroundColor(.white)
-                                    .cornerRadius(12)
-                            } else {
-                                Text("Save Reflection")
-                                    .frame(width: 300)
-                                    .padding()
-                                    .background(Color(hex: "A46A79"))
-                                    .foregroundColor(.white)
-                                    .cornerRadius(12)
-                            }
+                        Button(action: { dismiss() }) {
+                            Image(systemName: "chevron.left")
+                                .font(.title2)
+                                .foregroundColor(.white)
                         }
-                        .disabled(isSaving)
+                        .padding(.leading, 16)
+
+                        Spacer()
+
+                        Text("New Reflection")
+                            .font(.title2)
+                            .fontWeight(.semibold)
+                            .foregroundColor(Color(hex: "D4B4AC"))
+
+                        Spacer()
+                        Spacer().frame(width: 32)
                     }
-                    .frame(maxWidth: .infinity)
-                    .padding(.top, 30)
+                    .padding(.vertical, 8)
                 }
-                .padding()
+                .frame(height: 56)
+
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        // Title block
+                        ZStack(alignment: .topLeading) {
+                            if title.isEmpty {
+                                Text("Title")
+                                    .foregroundColor(.gray)
+                                    .font(.title2)
+                                    .padding(.horizontal, 6)
+                                    .padding(.top, 10)
+                            }
+
+                            TextEditor(text: $title)
+                                .font(.title2)
+                                .padding(.horizontal, 4)
+                                .padding(.top, 8)
+                                .opacity(title.isEmpty ? 0.85 : 1)
+                        }
+                        .frame(minHeight: 50)
+                        .padding(.bottom, 0) //
+
+                        Divider()
+
+                        // Body
+                        ZStack(alignment: .topLeading) {
+                            if bodyText.isEmpty {
+                                Text("Type here...")
+                                    .foregroundColor(.gray)
+                                    .padding(.top, 18)
+                                    .padding(.horizontal, 6)
+                            }
+
+                            TextEditor(text: $bodyText)
+                                .font(.body)
+                                .padding(.horizontal, 4)
+                                .padding(.top, 8)
+                                .opacity(bodyText.isEmpty ? 0.85 : 1)
+                        }
+                        .frame(minHeight: 300)
+
+                        // Save Button
+                        HStack {
+                            Button(action: saveReflection) {
+                                if isSaving {
+                                    ProgressView()
+                                        .frame(width: 300)
+                                        .padding()
+                                        .background(Color(hex: "A46A79"))
+                                        .foregroundColor(.white)
+                                        .cornerRadius(12)
+                                } else {
+                                    Text("Save Reflection")
+                                        .frame(width: 300)
+                                        .padding()
+                                        .background(Color(hex: "A46A79"))
+                                        .foregroundColor(.white)
+                                        .cornerRadius(12)
+                                }
+                            }
+                            .disabled(isSaving)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 30)
+                    }
+                    .padding()
+                }
             }
         }
+        .navigationBarHidden(true)
+        .navigationBarBackButtonHidden(true)
         .alert("Failed to save reflection.", isPresented: $showError) {
             Button("OK", role: .cancel) {}
         }
@@ -115,6 +142,8 @@ struct ReflectionCreateNewView: View {
         }
     }
 }
+
+
 
 
 

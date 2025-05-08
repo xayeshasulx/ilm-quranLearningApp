@@ -32,6 +32,7 @@ struct FavouritesDetailView: View {
 
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject var favourites: FavouritesStore
+    @AppStorage("selectedArabicFont") private var selectedFont: String = "Lateef" // defualtt
 
     @State private var expandedVerse: ExpandedTextVerse?
     @State private var expandedTheme: ExpandedTextTheme?
@@ -60,7 +61,7 @@ struct FavouritesDetailView: View {
                             }
                             .frame(height: geo.size.height - 56)
                             .frame(maxWidth: .infinity)
-                            .background(Color.white)
+                            .background(Color(.systemBackground))
                             .containerRelativeFrame(.vertical)
                             .id(index)
                         }
@@ -155,7 +156,7 @@ struct FavouritesDetailView: View {
 
                 Spacer()
 
-                Text("Post Details")
+                Text("Favourites")
                     .font(.title2)
                     .fontWeight(.semibold)
                     .foregroundColor(Color(hex: "D4B4AC"))
@@ -194,7 +195,7 @@ struct FavouritesDetailView: View {
                     .fontWeight(.semibold)
                     .multilineTextAlignment(.center)
                 Text(verse.arabic)
-                    .font(.custom("Lateef-Regular", size: UIFont.preferredFont(forTextStyle: .title1).pointSize))
+                    .font(.custom(selectedFont, size: UIFont.preferredFont(forTextStyle: .title1).pointSize))
                     .multilineTextAlignment(.center)
                 Text(verse.transliteration)
                     .italic()
@@ -245,7 +246,7 @@ struct FavouritesDetailView: View {
 
             case let word as ArabicWord:
                 Text(word.arabic)
-                    .font(.custom("Lateef-Regular", size: 42))
+                    .font(.custom(selectedFont, size: 42))
                     .fontWeight(.semibold)
                 Text(word.transliteration)
                     .italic()
@@ -264,7 +265,7 @@ struct FavouritesDetailView: View {
                     .fontWeight(.semibold)
                     .multilineTextAlignment(.center)
                 Text(supp.arabic)
-                    .font(.custom("Lateef-Regular", size: UIFont.preferredFont(forTextStyle: .title1).pointSize))
+                    .font(.custom(selectedFont, size: UIFont.preferredFont(forTextStyle: .title1).pointSize))
                     .multilineTextAlignment(.center)
                 Text(supp.transliteration)
                     .italic()
@@ -298,7 +299,6 @@ struct FavouritesDetailView: View {
         }
         .padding(.horizontal, 20)
     }
-
 
     private func actionButtons(for item: any FavouritableItem) -> some View {
         HStack(spacing: 20) {
@@ -363,6 +363,7 @@ struct FavouritesDetailView: View {
 
 
 
+
 struct ExpandableTextView: View {
     let title: String
     let text: String
@@ -375,7 +376,7 @@ struct ExpandableTextView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            // Visible condensed content
+            // Visible  content
             Text(text)
                 .font(.body)
                 .multilineTextAlignment(.leading)
@@ -393,7 +394,7 @@ struct ExpandableTextView: View {
                     .hidden()
                 )
 
-            // Centered Expand button if needed
+            //  Expand button 
             if showExpand {
                 HStack {
                     Spacer()

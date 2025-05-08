@@ -15,12 +15,12 @@ struct QuranicSupplication: Codable, Hashable, FavouritableItem, Identifiable {
     let translation: String
     let notes: String
 
-    // MARK: - FavouritableItem Conformance
+    // FavouritableItem Conformance
     var itemType: String { "supplication" }
     var categoryLabel: String { "Quranic Supplications" }
     var surahName: String { "" }
 
-    // MARK: - Init
+    //  Initialiser
     init(
         id: String = UUID().uuidString,
         reference: String,
@@ -37,7 +37,7 @@ struct QuranicSupplication: Codable, Hashable, FavouritableItem, Identifiable {
         self.notes = notes
     }
 
-    // MARK: - Manual decoding to allow missing `id` in JSON
+    //  Manual decoding to allow missing `id` in JSON
     enum CodingKeys: String, CodingKey {
         case reference, arabic, transliteration, translation, notes
     }
@@ -52,7 +52,7 @@ struct QuranicSupplication: Codable, Hashable, FavouritableItem, Identifiable {
         self.notes = try container.decode(String.self, forKey: .notes)
     }
 
-    // MARK: - Equality & Hash
+    // Equality & Hash
     static func == (lhs: QuranicSupplication, rhs: QuranicSupplication) -> Bool {
         lhs.id == rhs.id
     }

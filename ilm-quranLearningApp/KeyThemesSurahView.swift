@@ -24,7 +24,7 @@ struct KeyThemesSurahView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // 🔝 Top Bar
+            // Top Bar
             ZStack(alignment: .bottom) {
                 Color(hex: "722345")
                     .ignoresSafeArea(edges: .top)
@@ -54,10 +54,10 @@ struct KeyThemesSurahView: View {
             }
             .frame(height: 56)
 
-            // 📜 Scrollable Area
+            
             ScrollView {
                 VStack(spacing: 12) {
-                    // 🔍 Search
+                
                     HStack {
                         TextField("Search by Surah Name", text: $searchText)
                             .padding(.vertical, 8)
@@ -80,7 +80,7 @@ struct KeyThemesSurahView: View {
                     .padding(.horizontal)
                     .padding(.top, 12)
 
-                    // Surah Buttons
+                    // surah buttons
                     LazyVStack(spacing: 12) {
                         ForEach(filteredSurahs, id: \.self) { surah in
                             NavigationLink(destination: KeyThemesGridView(surah: surah, themes: viewModel.themes(for: surah))) {

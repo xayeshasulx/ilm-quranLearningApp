@@ -4,14 +4,17 @@
 //
 //  Created by Ayesha Suleman on 20/04/2025.
 //
-
 import SwiftUI
 import FirebaseCore
 import FirebaseAuth
 
 @main
-struct Ilm_quranLearningAppApp: App {
-    @StateObject private var viewModel = AuthViewModel()
+struct IlmQuranLearningApp: App {
+    @StateObject private var authViewModel = AuthViewModel()
+    @StateObject private var reflectionsStore = ReflectionsStore()
+    @StateObject private var weeklyChallengeStore = WeeklyChallengeStore()
+    @StateObject private var profileImageManager = ProfileImageManager()
+    @StateObject private var appearanceManager = AppearanceManager()
 
     init() {
         FirebaseApp.configure()
@@ -19,12 +22,25 @@ struct Ilm_quranLearningAppApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if viewModel.isSignedIn {
+            if authViewModel.isSignedIn {
                 ContentView()
+                    .preferredColorScheme(appearanceManager.selectedAppearance)
+                    .environmentObject(authViewModel)
+                    .environmentObject(reflectionsStore)
+                    .environmentObject(weeklyChallengeStore)
+                    .environmentObject(profileImageManager)
+                    .environmentObject(appearanceManager)
             } else {
                 RegisterView()
+                    .preferredColorScheme(appearanceManager.selectedAppearance) 
+                    .environmentObject(authViewModel)
+                    .environmentObject(profileImageManager)
+                    .environmentObject(appearanceManager)
             }
         }
     }
 }
+
+
+
 

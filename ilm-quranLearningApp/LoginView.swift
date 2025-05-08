@@ -128,11 +128,4 @@ struct LoginView: View {
 }
 
 
-#Preview {
-    NavigationView {
-        LoginView()
-    }
-}
-
-
 

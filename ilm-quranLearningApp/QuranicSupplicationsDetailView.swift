@@ -12,6 +12,7 @@ struct QuranicSupplicationsDetailView: View {
 
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject var favourites: FavouritesStore
+    @AppStorage("selectedArabicFont") private var selectedFont: String = "Lateef" 
 
     @State private var currentIndex: Int = 0
     @State private var selectedItemForFolder: FavouriteItemWrapper?
@@ -68,8 +69,7 @@ struct QuranicSupplicationsDetailView: View {
 
     private func suppCard(for supp: QuranicSupplication, index: Int, geo: GeometryProxy) -> some View {
         ZStack {
-            Color.white.ignoresSafeArea()
-
+            Color(.systemBackground).ignoresSafeArea()
             VStack(spacing: 24) {
                 VStack(spacing: 20) {
                     Text("Quranic Supplication")
@@ -83,14 +83,13 @@ struct QuranicSupplicationsDetailView: View {
                         .multilineTextAlignment(.center)
 
                     Text(supp.arabic)
-                        .font(.custom("Lateef-Regular", size: UIFont.preferredFont(forTextStyle: .title1).pointSize))
+                        .font(.custom(selectedFont, size: UIFont.preferredFont(forTextStyle: .title1).pointSize))
                         .multilineTextAlignment(.center)
 
                     Text(supp.transliteration)
                         .italic()
                         .foregroundColor(.gray)
 
-                    // ✅ Let ExpandableTextView render all combined text
                     HStack {
                         Spacer()
                         ExpandableTextView(
@@ -121,8 +120,6 @@ struct QuranicSupplicationsDetailView: View {
         .containerRelativeFrame(.vertical)
         .id(index)
     }
-
-
 
     private func actionButtons(for supp: QuranicSupplication) -> some View {
         HStack(spacing: 20) {
@@ -211,13 +208,10 @@ struct QuranicSupplicationsDetailView: View {
     }
 }
 
-
-
-
-
 struct FullSupplicationView: View {
     let supp: QuranicSupplication
     @Environment(\.dismiss) var dismiss
+    @AppStorage("selectedArabicFont") private var selectedFont: String = "Lateef"
 
     var body: some View {
         VStack(spacing: 0) {
@@ -248,12 +242,20 @@ struct FullSupplicationView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    Text(supp.reference).font(.title3).bold()
-                    Text(supp.arabic).font(.custom("Lateef-Regular", size: UIFont.preferredFont(forTextStyle: .title1).pointSize))
-                    Text(supp.transliteration).italic().foregroundColor(.gray)
+                    Text(supp.reference)
+                        .font(.title3)
+                        .bold()
+                    Text(supp.arabic)
+                        .font(.custom(selectedFont, size: UIFont.preferredFont(forTextStyle: .title1).pointSize))
+                    Text(supp.transliteration)
+                        .italic()
+                        .foregroundColor(.gray)
                     Text(supp.translation)
+
                     if !supp.notes.isEmpty {
-                        Text(supp.notes).font(.footnote).foregroundColor(.secondary)
+                        Text(supp.notes)
+                            .font(.footnote)
+                            .foregroundColor(.secondary)
                     }
                 }
                 .padding()
@@ -261,5 +263,6 @@ struct FullSupplicationView: View {
         }
     }
 }
+
 
 

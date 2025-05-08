@@ -37,7 +37,7 @@ struct KeyTheme: FavouritableItem, Codable, Identifiable, Hashable {
 
         self.id = try container.decodeIfPresent(String.self, forKey: .id) ?? UUID().uuidString
         self.categoryLabel = "Key Themes & Messages"
-        self.surahName = "" // ← Will be filled by applySurahNameToThemes()
+        self.surahName = "" // Will be filled by the applySurahNameToThemes() emthod 
     }
 
     init(

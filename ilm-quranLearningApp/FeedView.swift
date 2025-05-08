@@ -15,6 +15,7 @@ struct FeedView: View {
     @ObservedObject var arabicWordsVM = ArabicWordsViewModel()
 
     @EnvironmentObject var favourites: FavouritesStore
+    @AppStorage("selectedArabicFont") private var selectedFont: String = "Lateef" //default x
 
     @State private var shuffledFeed: [FeedItem] = []
     @State private var expandedItem: FeedItem?
@@ -50,7 +51,7 @@ struct FeedView: View {
                         .padding(.top, 56)
                         .padding(.bottom, 40)
                         .frame(height: geo.size.height - 56)
-                        .background(Color.white)
+                        .background(Color(.systemBackground))
                         .containerRelativeFrame(.vertical)
                     }
                 }
@@ -151,9 +152,9 @@ struct FeedView: View {
                 Image(systemName: isFaved ? "heart.fill" : "heart")
                     .resizable()
                     .frame(width: 24, height: 24)
-                    .foregroundColor(isFaved ? Color(hex: "C33B76") : .gray)
+                    .foregroundColor(isFaved ? Color(hex: "C33B76") : Color(.gray))
                     .padding(16)
-                    .background(Color.white)
+                    .background(Color(.white))
                     .clipShape(Circle())
                     .shadow(radius: 3)
             }
@@ -172,7 +173,7 @@ struct FeedView: View {
             .frame(width: size.width, height: size.height)
             .foregroundColor(Color(hex: "722345"))
             .padding(16)
-            .background(Color.white)
+            .background(Color(.white))
             .clipShape(Circle())
             .shadow(radius: 3)
     }
@@ -193,14 +194,16 @@ struct FeedView: View {
                     .font(.title3)
                     .fontWeight(.semibold)
                     .multilineTextAlignment(.center)
+                    .foregroundColor(Color(.label))
 
                 Text(verse.arabic)
-                    .font(.custom("Lateef-Regular", size: UIFont.preferredFont(forTextStyle: .title1).pointSize))
+                    .font(.custom(selectedFont, size: UIFont.preferredFont(forTextStyle: .title1).pointSize)) // dynamic
                     .multilineTextAlignment(.center)
+                    .foregroundColor(Color(.label))
 
                 Text(verse.transliteration)
                     .italic()
-                    .foregroundColor(.gray)
+                    .foregroundColor(Color(.secondaryLabel))
 
                 expandableText(verse.translation, limit: 200) {
                     expandedItem = item
@@ -212,6 +215,7 @@ struct FeedView: View {
                     .font(.title3)
                     .fontWeight(.semibold)
                     .multilineTextAlignment(.center)
+                    .foregroundColor(Color(.label))
 
                 expandableText(insight.translation) {
                     expandedItem = item
@@ -225,20 +229,23 @@ struct FeedView: View {
             Text(overview.translation)
                 .font(.body)
                 .multilineTextAlignment(.leading)
+                .foregroundColor(Color(.label))
         } else if let supp = item.quranicSupplication {
             VStack(spacing: 20) {
                 Text(supp.reference)
                     .font(.title3)
                     .fontWeight(.semibold)
                     .multilineTextAlignment(.center)
+                    .foregroundColor(Color(.label))
 
                 Text(supp.arabic)
-                    .font(.custom("Lateef-Regular", size: UIFont.preferredFont(forTextStyle: .title1).pointSize))
+                    .font(.custom(selectedFont, size: UIFont.preferredFont(forTextStyle: .title1).pointSize)) // dynamic
                     .multilineTextAlignment(.center)
+                    .foregroundColor(Color(.label))
 
                 Text(supp.transliteration)
                     .italic()
-                    .foregroundColor(.gray)
+                    .foregroundColor(Color(.secondaryLabel))
 
                 expandableText(supp.translation, limit: 200) {
                     expandedItem = item
@@ -247,27 +254,29 @@ struct FeedView: View {
                 if !supp.notes.isEmpty {
                     Text(supp.notes)
                         .font(.footnote)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Color(.secondaryLabel))
                 }
             }
         } else if let word = item.arabicWord {
             VStack(spacing: 20) {
                 Text(word.arabic)
-                    .font(.custom("Lateef-Regular", size: 42))
+                    .font(.custom(selectedFont, size: 42)) //  dynamic
                     .multilineTextAlignment(.center)
+                    .foregroundColor(Color(.label))
 
                 Text(word.transliteration)
                     .italic()
-                    .foregroundColor(.gray)
+                    .foregroundColor(Color(.secondaryLabel))
 
                 Text(word.translation)
                     .font(.body)
                     .multilineTextAlignment(.leading)
+                    .foregroundColor(Color(.label))
 
                 if !word.occurrences.isEmpty {
                     Text("Occurrences: \(word.occurrences)")
                         .font(.footnote)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Color(.secondaryLabel))
                 }
             }
         } else if let text = item.text {
@@ -276,11 +285,10 @@ struct FeedView: View {
             }
         } else {
             Text("No content available.")
-                .foregroundColor(.gray)
+                .foregroundColor(Color(.secondaryLabel))
                 .font(.footnote)
         }
     }
-
 
     @ViewBuilder
     func expandableText(_ text: String, limit: Int = 350, action: @escaping () -> Void) -> some View {
@@ -291,15 +299,22 @@ struct FeedView: View {
                     .font(.body)
                     .lineLimit(6)
                     .multilineTextAlignment(.leading)
+                    .foregroundColor(Color(.label))
+
                 Button("Expand", action: action)
                     .font(.subheadline)
                     .foregroundColor(Color(hex: "722345"))
             }
         } else {
-            Text(text).font(.body).multilineTextAlignment(.leading)
+            Text(text)
+                .font(.body)
+                .multilineTextAlignment(.leading)
+                .foregroundColor(Color(.label))
         }
     }
 }
+
+
 
 // MARK: - Helper: unwrap real FavouritableItem
 extension FeedItem {

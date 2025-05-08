@@ -12,7 +12,7 @@ struct ArabicWordsDetailView: View {
 
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject var favourites: FavouritesStore
-
+    @AppStorage("selectedArabicFont") var selectedFont: String = "Lateef"
     @State private var currentIndex: Int = 0
     @State private var selectedItemForFolder: FavouriteItemWrapper?
     @State private var wordForReflection: ArabicWord?
@@ -62,14 +62,14 @@ struct ArabicWordsDetailView: View {
 
     private func wordCard(for word: ArabicWord, index: Int, geo: GeometryProxy) -> some View {
         ZStack {
-            Color.white.ignoresSafeArea()
+            Color(.systemBackground).ignoresSafeArea() // THIS CHANGED FOR DAKR MODE
             GeometryReader { innerGeo in
                 VStack {
                     Spacer()
 
                     VStack(spacing: 20) {
                         Text(word.arabic)
-                            .font(.custom("Lateef-Regular", size: 42))
+                            .font(.custom(selectedFont, size: UIFont.preferredFont(forTextStyle: .title1).pointSize))
                             .fontWeight(.semibold)
 
                         Text(word.transliteration)

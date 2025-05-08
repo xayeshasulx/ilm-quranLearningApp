@@ -11,6 +11,7 @@ struct FavouritesView: View {
 
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject var favouritesStore: FavouritesStore
+    @Environment(\.colorScheme) var colorScheme // for dark mode toggle
 
     var body: some View {
         GeometryReader { geo in
@@ -22,6 +23,7 @@ struct FavouritesView: View {
 
                 Text(folder.name)
                     .font(.subheadline)
+                    .foregroundColor(Color(.label)) // adaptive text
                     .padding(.top, 10)
 
                 ScrollView {
@@ -77,6 +79,7 @@ struct FavouriteGridItem: View {
     let allItems: [any FavouritableItem]
 
     @EnvironmentObject var favouritesStore: FavouritesStore
+    @Environment(\.colorScheme) var colorScheme //  detect dark mode
 
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
@@ -87,24 +90,26 @@ struct FavouriteGridItem: View {
                 ).environmentObject(favouritesStore)
             ) {
                 VStack(spacing: 0) {
-                    // ✅ Always show category as title
+                    // Category name
                     Text(item.categoryLabel)
                         .font(.caption2)
-                        .foregroundColor(.black)
+                        .foregroundColor(Color(.label)) // adaptive text colour
                         .lineLimit(1)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity, alignment: .center)
                         .padding(.top, 4)
 
-                    // ✅ Only show translation (up to 4 lines)
+                    // Translation text
                     Text(item.translation)
                         .font(.caption)
                         .foregroundColor(.gray)
-                        .lineLimit(4)
+                        .lineLimit(5)
                         .multilineTextAlignment(.center)
                         .padding(6)
                 }
                 .frame(width: itemWidth, height: itemWidth)
-                .background(Color.white)
-                .border(Color.black, width: 0.5)
+                .background(colorScheme == .dark ? Color.black : Color.white) // adaptive background
+                .border(colorScheme == .dark ? Color.white : Color.black, width: 0.5) // adaptive border
             }
 
             if favouritesStore.isFavourited(item) {

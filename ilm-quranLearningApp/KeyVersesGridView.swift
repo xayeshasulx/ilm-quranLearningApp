@@ -12,8 +12,9 @@ struct KeyVersesGridView: View {
 
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject var favouritesStore: FavouritesStore
+    @Environment(\.colorScheme) var colorScheme
+
     @State private var hasLoaded = false
-    @State private var readVerseIDs: Set<String> = []
 
     var body: some View {
         GeometryReader { geo in
@@ -49,21 +50,12 @@ struct KeyVersesGridView: View {
                 }
                 .frame(height: 56)
 
-                // Surah + Progress
-                ZStack {
-                    Text(surah)
-                        .font(.subheadline)
-                        .frame(maxWidth: .infinity, alignment: .center)
-
-                    HStack {
-                        Spacer()
-                        Text("\(readVerseIDs.count)/\(verses.count) read")
-                            .font(.footnote)
-                            .foregroundColor(.gray)
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.top, 10)
+                // Surah name
+                Text(surah)
+                    .font(.subheadline)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 10)
 
                 if !hasLoaded {
                     ProgressView().onAppear {
@@ -92,15 +84,12 @@ struct KeyVersesGridView: View {
         ZStack(alignment: .bottomTrailing) {
             NavigationLink(
                 destination: KeyVersesDetailView(verses: verses, selectedVerse: verse)
-                    .onAppear {
-                        readVerseIDs.insert(verse.id)
-                    }
                     .environmentObject(favouritesStore)
             ) {
                 VStack(spacing: 4) {
                     Text(verse.title)
                         .font(.caption2)
-                        .foregroundColor(.black)
+                        .foregroundColor(Color(.label))
                         .lineLimit(1)
 
                     Text(verse.translation)
@@ -111,8 +100,8 @@ struct KeyVersesGridView: View {
                 .multilineTextAlignment(.center)
                 .padding(6)
                 .frame(width: itemWidth, height: itemWidth)
-                .background(Color.white)
-                .border(Color.black, width: 0.5)
+                .background(colorScheme == .dark ? Color.black : Color.white)
+                .border(colorScheme == .dark ? Color.white : Color.black, width: 0.5)
             }
 
             if favouritesStore.isFavourited(verse) {
@@ -123,6 +112,8 @@ struct KeyVersesGridView: View {
         }
     }
 }
+
+
 
 
 
